@@ -1,0 +1,38 @@
+{
+  "id": "com.romashkatea.fluidity",
+  "name": "Fluidity",
+  "version": "1.0",
+  "author": "Romashka",
+  "section": "Animations",
+  "description": "SpringBoard app open and close animation speed, live and without a respring.",
+  "prefs": [
+    {
+      "key": "openSpeed",
+      "title": "Open animation speed",
+      "kind": "slider",
+      "default": 0.70,
+      "min": 0.25,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "key": "closeSpeed",
+      "title": "Close animation speed",
+      "kind": "slider",
+      "default": 0.70,
+      "min": 0.25,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "key": "syncHome",
+      "title": "Sync Home Screen & Wallpaper",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "1.00 = stock. Lower values make app open and close animations slower and smoother; higher values make them faster."
+    }
+  ]
+}

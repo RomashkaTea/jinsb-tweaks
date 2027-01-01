@@ -1,0 +1,18 @@
+{
+ "name": "Fluidity",
+ "description": "Live SpringBoard animation speed tweaks, made for jinsb.",
+ "packages": [
+  {
+   "id": "com.romashkatea.fluidity",
+   "name": "Fluidity",
+   "version": "1.0",
+   "author": "Romashka",
+   "description": "SpringBoard app open and close animation speed, live and without a respring.",
+   "section": "Animations",
+   "file": "packages/com.romashkatea.fluidity-1.0.json",
+   "sha256": "95a15e709f1cfbef3f8a39be988f293fc8bc7f13ca62d32c40e8bc69a9622529",
+   "icon": "icons/com.romashkatea.fluidity.png"
+  }
+ ],
+ "icon": "icon.png"
+}

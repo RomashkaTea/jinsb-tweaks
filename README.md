@@ -1,12 +1,22 @@
 # jinsb-tweaks
 
-A [jinsb](https://github.com/34306/jinsb) source with tweaks made by Romashka.
+Source name: **Romashka tweaks**
+
+A [jinsb](https://github.com/34306/jinsb) source for tweaks by Romashka. The
+built source is published with GitHub Pages:
+
+```
+https://romashkatea.github.io/jinsb-tweaks/
+```
+
+Add that full address in jinsb's **Sources** tab. (The bare
+`romashkatea.github.io` host is not a jinsb source and will fail to load.)
 
 ## Tweaks
 
-| tweak | what it does |
-| --- | --- |
-| Fluidity | SpringBoard app open and close animation speed, live and without a respring |
+| tweak | section | what it does |
+| --- | --- | --- |
+| [Fluidity](tweaks/Fluidity) | Animations | SpringBoard app open and close animation speed, live and without a respring |
 
 ### Fluidity
 
@@ -21,37 +31,69 @@ lists and speed semantics. It needs no kernel exploit and no respring.
 - **Sync Home Screen & Wallpaper**: also scales the home screen/wallpaper
   response values using the average of the open and close speeds.
 
-## Layout
+## Repository layout
 
 ```
 source.json                       source name, description, icon
 icon.png                          source icon
-tweaks/Fluidity/package.json      tweak metadata and settings
-tweaks/Fluidity/tweak.js          the tweak
-tweaks/Fluidity/icon.png          tweak icon
-docs/                             built source (repo.json, packages/, icons/)
+tweaks/<Name>/package.json        tweak metadata and settings
+tweaks/<Name>/tweak.js            the tweak script
+tweaks/<Name>/icon.png            optional tweak icon
+scripts/build_source.py           builds docs/ from tweaks/
+template/                         starter package.json and tweak.js
+Makefile                          make build / make check
+docs/                             built jinsb source (committed; served by Pages)
 ```
 
-## Build / publish
+`docs/` is the generated output and the only folder jinsb reads:
 
-Build the source folder with jinsb's `tools/make_source.py`:
+```
+docs/repo.json
+docs/icon.png
+docs/packages/<id>-<version>.json
+docs/icons/<id>.png
+```
+
+## Adding a tweak
+
+1. Copy the starter folder and rename it:
+
+   ```sh
+   cp -R template tweaks/MyTweak
+   ```
+
+2. Edit `tweaks/MyTweak/package.json`: give it a unique `id`, `name`,
+   `version`, `description`, and any `prefs` rows. Edit
+   `tweaks/MyTweak/tweak.js` to add the tweak. Drop in an `icon.png` (180×180)
+   if you want one.
+3. Rebuild the published source:
+
+   ```sh
+   make build
+   ```
+
+   Use `make check` in CI or before committing to verify `docs/` matches the
+   source folders.
+4. Commit and push both the tweak folder and `docs/`. GitHub Pages serves
+   `main /docs`, so jinsb sees the new tweak after refreshing the source in the
+   **Sources** tab.
+
+See jinsb's
+[source template README](https://github.com/34306/jinsb/blob/main/source_template/README.md)
+for the script API, `package.json` fields, and app tweaks.
+
+## Building manually
+
+`scripts/build_source.py` is self-contained (Python 3 standard library only)
+and writes the same format as jinsb's `tools/make_source.py`:
 
 ```sh
-python3 /path/to/jinsb/tools/make_source.py . -o docs
+python3 scripts/build_source.py             # rebuild docs/
+python3 scripts/build_source.py --check     # fail if docs/ is stale
+python3 scripts/build_source.py --out DIR   # write somewhere else
 ```
 
-Host the contents of `docs/` on a web server (GitHub Pages serving `main` from
-`/docs` works) and add the address in jinsb's **Sources** tab, then install
-**Fluidity** from there and turn it on in the **Tweaks** tab. Open the tweak's
-settings to adjust the speeds live.
-
-With GitHub Pages enabled for this repository, the source address is:
-
-```
-https://romashkatea.github.io/jinsb-tweaks/
-```
-
-## How it works
+## How Fluidity works
 
 `tweaks/Fluidity/tweak.js` obtains SpringBoard's animation settings with the
 same path the Fluidity app uses through RemoteCall:

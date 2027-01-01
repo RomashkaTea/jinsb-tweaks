@@ -1,0 +1,13 @@
+{
+  "id": "com.example.newtweak",
+  "name": "NewTweak",
+  "version": "1.0",
+  "author": "Romashka",
+  "section": "Examples",
+  "description": "One line that says what the tweak does.",
+  "prefs": [
+    { "key": "enabled", "title": "Enabled", "kind": "switch", "default": true },
+    { "key": "amount", "title": "Amount", "kind": "slider", "default": 50, "min": 0, "max": 100, "step": 1 },
+    { "kind": "note", "title": "A line of explanation under the settings." }
+  ]
+}
